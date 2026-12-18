@@ -23,13 +23,25 @@
 .bar.act>*{height:60px;display:flex;align-items:center;justify-content:center;gap:10px;font:800 18px 'Cairo',Tahoma,sans-serif;line-height:1;white-space:nowrap;border-radius:14px;padding:0 8px;text-decoration:none;cursor:pointer;border:1.5px solid var(--g);background:var(--ctl);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .bar.act>.p{background:var(--g);border-color:var(--g);color:#fff}
 .bar.act>.wa{background:#25D366;border-color:#25D366;color:#fff}
-.bar.act>.wa{font-size:16.5px;gap:8px}.bar.act>.wa span{white-space:nowrap}
+.bar.act>a.wa{display:flex;font-size:16.5px;gap:8px}.bar.act>.wa span{white-space:nowrap}
 .bar.act>.nr.ask{grid-column:1/-1;background:#c0392b;border-color:#c0392b;color:#fff}
 .bar.act>.nrc{grid-column:1/-1}
 .bar.act>button:disabled{opacity:.6}
 .bar.act svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #ver{text-align:center;font-size:11px;color:var(--mut);padding:10px 0 0}
 @media print{#ver{display:none}}
+.m-b .only-r,.m-r .only-b{display:none!important}
+.home{max-width:520px;margin:0 auto;padding:18px 6px 10px;text-align:center;direction:rtl}
+.home img{width:150px;height:150px;object-fit:contain;display:block;margin:6px auto 8px;border-radius:30px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.home h1{font-size:24px;font-weight:900}.home p{color:var(--mut);margin:2px 0 22px;font-weight:600}
+.svc{display:grid;gap:16px}
+.svcb{height:116px;display:flex;align-items:center;gap:18px;padding:0 22px;border-radius:18px;border:1.8px solid var(--g);background:var(--card);color:var(--ink);cursor:pointer;text-align:right;box-shadow:0 2px 8px rgba(0,0,0,.12);font-family:inherit}
+.svcb .ic{width:66px;height:66px;border-radius:16px;background:var(--g);display:grid;place-items:center;flex:none}
+.svcb .ic svg{width:36px;height:36px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.svcb b{display:block;font-size:23px;font-weight:900;line-height:1.3}
+.svcb i{display:block;font-style:normal;font-size:14px;color:var(--mut);font-weight:600;direction:ltr;text-align:right}
+.fh{font-size:20px;font-weight:900;text-align:center;margin:2px 0 12px}
+.m-b .grp{margin-top:42px}.m-b .notes{min-height:64px}
 html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:'Cairo',Tahoma,Arial,sans-serif;padding:14px 10px 40px}
@@ -147,20 +159,32 @@ button.p{background:var(--g);color:#fff}
 <symbol id="orn" viewBox="0 0 60 54"><g fill="none" stroke="#c9a24a" stroke-width="1.6" stroke-linecap="round"><path d="M4 30C16 28 26 22 34 10C30 22 36 32 56 36M8 40C22 40 34 36 44 44"/><path d="M30 22c-8-10-14-6-12 2s10 6 12-2zM40 30c6-8 14-6 12 0s-8 6-12 0z" fill="#fbe9c3"/></g></symbol>
 </defs></svg>
 
+<!-- =============== HOME =============== -->
+<div id="homeView" class="home">
+ <img id="homeLogo" alt="Al Farasha">
+ <h1>Al Farasha Receipt</h1><p>الخدمات الرئيسية</p>
+ <div class="svc">
+  <button class="svcb" onclick="enter('b')"><span class="ic"><svg viewBox="0 0 24 24"><path d="M2 18V6"/><path d="M2 14h20v4"/><path d="M22 14v-2a3 3 0 0 0-3-3h-8v5"/><circle cx="6.5" cy="10.5" r="1.8"/></svg></span><span><b>حجز فندقي</b><i>Hotel Booking</i></span></button>
+  <button class="svcb" onclick="enter('r')"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><span><b>وصل استلام</b><i>Receipt</i></span></button>
+ </div>
+</div>
+
 <!-- =============== FORM =============== -->
-<div id="formView">
- <div class="bar"><button class="nr" onclick="newReceipt()"><span class="tx">إيصال جديد</span></button><button class="nrc" style="display:none" onclick="cancelNew()">إلغاء</button></div>
+<div id="formView" style="display:none">
+ <div class="bar"><button onclick="goHome()">الرئيسية</button><button class="nr" onclick="newReceipt()"><span class="tx">إيصال جديد</span></button><button class="nrc" style="display:none" onclick="cancelNew()">إلغاء</button></div>
+ <h1 class="fh" data-r="وصل استلام" data-b="حجز فندقي">وصل استلام</h1>
 
  <div class="card"><h2>بيانات الحجز <small>Booking</small></h2>
   <div class="g2">
-   <div class="f"><label>رقم الإيصال <span>Receipt No.</span></label><input id="rno" readonly></div>
+   <div class="f"><label><bdi data-r="رقم الإيصال" data-b="رقم الحجز">رقم الإيصال</bdi> <span data-r="Receipt No." data-b="Booking No.">Receipt No.</span></label><input id="rno" readonly></div>
    <div class="f"><label>تاريخ الحجز <span>Booking Date</span></label><input id="bdate" type="date"></div>
-   <div class="f"><label>اسم العميل / رقم الهاتف <span>Client Name / Phone No.</span></label><textarea id="cname" rows="2" style="min-height:0;height:58px"></textarea></div>
+   <div class="f"><label><bdi data-r="اسم العميل / رقم الهاتف" data-b="اسم العميل">اسم العميل / رقم الهاتف</bdi> <span data-r="Client Name / Phone No." data-b="Client Name">Client Name / Phone No.</span></label><textarea id="cname" rows="2" style="min-height:0;height:58px"></textarea></div>
+   <div class="f only-b"><label><bdi>رقم الهاتف</bdi> <span>Phone No.</span></label><input id="cphone" type="tel" inputmode="tel" dir="ltr" autocomplete="off"></div>
    <div class="f"><label>اسم الفندق <span>Hotel Name</span></label><input id="hname" autocomplete="off"></div>
   </div>
  </div>
 
- <div class="card"><h2>المبلغ <small>Amount</small></h2>
+ <div class="card only-r"><h2>المبلغ <small>Amount</small></h2>
   <div class="g2">
    <div class="f"><label>المبلغ بالأرقام <span>Amount ($)</span></label><div class="amw"><b>$</b><input id="amt" inputmode="decimal" autocomplete="off"></div></div>
    <div class="f"><label>المبلغ بالحروف <span>Amount in Words</span></label><textarea id="words" spellcheck="false"></textarea></div>
@@ -228,15 +252,16 @@ button.p{background:var(--g);color:#fff}
    <div class="ttl">
     <svg class="o" style="left:2px"><use href="#orn"/></svg>
     <svg class="o" style="right:2px;transform:scaleX(-1)"><use href="#orn"/></svg>
-    <div class="t"><span>HOTEL BOOKING RECEIPT</span><span>/</span><span dir="rtl">وصل استلام - حجز فندقي</span></div>
+    <div class="t"><span data-r="HOTEL BOOKING RECEIPT" data-b="HOTEL BOOKING">HOTEL BOOKING RECEIPT</span><span>/</span><span dir="rtl" data-r="وصل استلام - حجز فندقي" data-b="حجز فندقي">وصل استلام - حجز فندقي</span></div>
    </div>
 
-   <div class="row"><div class="lb e">Receipt No.</div><div class="val" id="p_rno" style="letter-spacing:1px;font-weight:800"></div><div class="lb a">رقم الإيصال</div></div>
+   <div class="row"><div class="lb e" data-r="Receipt No." data-b="Booking No.">Receipt No.</div><div class="val" id="p_rno" style="letter-spacing:1px;font-weight:800"></div><div class="lb a" data-r="رقم الإيصال" data-b="رقم الحجز">رقم الإيصال</div></div>
    <div class="row"><div class="lb e">Booking Date</div><div class="val" id="p_bdate"></div><div class="lb a">تاريخ الحجز</div></div>
-   <div class="row"><div class="lb e">Client Name / Phone No.</div><div class="val" id="p_cname"></div><div class="lb a">اسم العميل / رقم الهاتف</div></div>
+   <div class="row"><div class="lb e" data-r="Client Name / Phone No." data-b="Client Name">Client Name / Phone No.</div><div class="val" id="p_cname"></div><div class="lb a" data-r="اسم العميل / رقم الهاتف" data-b="اسم العميل">اسم العميل / رقم الهاتف</div></div>
+   <div class="row only-b"><div class="lb e">Phone No.</div><div class="val" id="p_cphone"></div><div class="lb a">رقم الهاتف</div></div>
    <div class="row"><div class="lb e">Hotel Name</div><div class="val" id="p_hname"></div><div class="lb a">اسم الفندق</div></div>
 
-   <div class="mid">
+   <div class="mid only-r">
     <div class="bx"><div class="h" style="justify-content:center">Amount in Words / المبلغ بالحروف</div><div class="v w" id="p_words"></div></div>
     <div class="bx"><div class="h s"><b>باقي</b><i>Remaining</i></div><div class="v" id="p_rem"></div></div>
     <div class="bx"><div class="h s"><b>واصل</b><i>Received</i></div><div class="v" id="p_rcv"></div></div>
@@ -280,7 +305,7 @@ button.p{background:var(--g);color:#fff}
  </div></div>
 </div>
 
-<div id="ver">v3</div>
+<div id="ver">v4</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -292,32 +317,40 @@ function fill(sel,max){for(let i=1;i<=max;i++)sel.add(new Option(i,i))}
 fill($('guests'),30);fill($('rooms'),20);fill($('nights'),60);
 
 /* Receipt number: 20261215 in 2026 (+1 per receipt); each new year restarts at YYYY0101 */
-const KEY='alfarasha_receipt_counter';
+let MODE='r';const KEYS={r:{c:'alfarasha_receipt_counter',s:'alfarasha_form_state'},b:{c:'alfarasha_booking_counter',s:'alfarasha_booking_state'}};
 const base=y=>y===2026?20261215:y*10000+101;
-function counter(){const y=new Date().getFullYear();let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+function counter(){const y=new Date().getFullYear();let o=null;try{o=JSON.parse(localStorage.getItem(KEYS[MODE].c))}catch(e){}
  if(!o||o.year!==y)o={year:y,n:0};return o}
 function showNo(){const o=counter();$('rno').value=base(o.year)+o.n}
 
 let asking=false;
-function setAsk(a){asking=a;document.querySelectorAll('.nr').forEach(b=>{b.classList.toggle('ask',a);const t=b.querySelector('.tx')||b;t.textContent=a?'تأكيد: مسح البيانات والانتقال للرقم التالي؟':'إيصال جديد'});
+function setAsk(a){asking=a;document.querySelectorAll('.nr').forEach(b=>{b.classList.toggle('ask',a);const t=b.querySelector('.tx')||b;t.textContent=a?'تأكيد: مسح البيانات والانتقال للرقم التالي؟':(MODE==='b'?'حجز جديد':'إيصال جديد')});
  document.querySelectorAll('.nrc').forEach(b=>b.style.display=a?'':'none')}
 function cancelNew(){setAsk(false)}
 function newReceipt(){
  if(!asking){setAsk(true);return}
  setAsk(false);
- const o=counter();o.n++;try{localStorage.setItem(KEY,JSON.stringify(o));localStorage.removeItem(SKEY)}catch(e){}
- document.querySelectorAll('#formView input:not([readonly]):not([type=checkbox]),#formView textarea').forEach(e=>e.value='');
- document.querySelectorAll('#formView input[type=checkbox]').forEach(e=>e.checked=false);
+ const o=counter();o.n++;try{localStorage.setItem(KEYS[MODE].c,JSON.stringify(o));localStorage.removeItem(KEYS[MODE].s)}catch(e){}
+ clearForm();
  backToForm();init()}
 
-const SKEY='alfarasha_form_state',FIDS=['bdate','cname','hname','amt','words','rcv','cin','nights','cout','rooms','guests','notes'];
+const FIDS=['bdate','cname','cphone','hname','amt','words','rcv','cin','nights','cout','rooms','guests','notes'];
 function saveState(){try{const v={},c={};FIDS.forEach(id=>v[id]=$(id).value);
  document.querySelectorAll('#formView [data-k]').forEach(e=>c[e.dataset.k]=e.checked);
- localStorage.setItem(SKEY,JSON.stringify({v,c}))}catch(e){}}
-function loadState(){try{const st=JSON.parse(localStorage.getItem(SKEY));if(!st)return;
+ localStorage.setItem(KEYS[MODE].s,JSON.stringify({v,c}))}catch(e){}}
+function loadState(){try{const st=JSON.parse(localStorage.getItem(KEYS[MODE].s));if(!st)return;
  Object.entries(st.v||{}).forEach(([id,val])=>{if($(id)&&val!=null)$(id).value=val});
  document.querySelectorAll('#formView [data-k]').forEach(e=>{if(st.c&&e.dataset.k in st.c)e.checked=!!st.c[e.dataset.k]});
  calcRem()}catch(e){}}
+function clearForm(){document.querySelectorAll('#formView input:not([readonly]):not([type=checkbox]),#formView textarea').forEach(e=>e.value='');
+ document.querySelectorAll('#formView input[type=checkbox]').forEach(e=>e.checked=false)}
+/* two services share one form + one receipt page; MODE 'r' = receipt, 'b' = hotel booking */
+function applyMode(){document.body.classList.remove('m-r','m-b');document.body.classList.add('m-'+MODE);
+ document.querySelectorAll('[data-r]').forEach(e=>e.textContent=e.dataset[MODE]);setAsk(false)}
+function show(v){$('homeView').style.display=v==='home'?'block':'none';$('formView').style.display=v==='form'?'block':'none';
+ $('prevView').style.display=v==='prev'?'block':'none';$('hint').style.display='none';scrollTo(0,0)}
+function enter(m){MODE=m;clearForm();applyMode();init();loadState();show('form');history.pushState({v:'form'},'')}
+function goHome(){saveState();setAsk(false);show('home');history.pushState({v:'home'},'')}
 function init(){const t=iso(new Date());$('bdate').value=t;$('cin').value=t;
  $('nights').value=1;$('rooms').value=1;$('guests').value=1;showNo();calcOut();words();calcRem()}
 function calcOut(){const v=$('cin').value;if(!v)return;const [y,m,d]=v.split('-').map(Number);
@@ -359,20 +392,20 @@ function mix(id,txt){const el=$(id),w=document.createElement('span'),re=/(\+?\d[
  txt.split(re).forEach(p=>{if(!p)return;if(re.test(p)){const b=document.createElement('bdi');b.dir='ltr';b.textContent=p;w.appendChild(b)}else w.appendChild(document.createTextNode(p))});el.appendChild(w)}
 /* WhatsApp: opens the client's chat (number taken from the client field) with a ready message; the saved PDF is attached by hand */
 function waLink(){
- const raw=$('cname').value,re=/(\+?\d[\d\s\-().]{5,}\d)/,m=raw.match(re);
+ const B=MODE==='b',re=/(\+?\d[\d\s\-().]{5,}\d)/,raw=B?$('cphone').value:$('cname').value,m=raw.match(re);
  let num='';
  if(m){const ph=m[1].trim(),intl=/^(\+|00)/.test(ph);num=ph.replace(/\D/g,'');
   if(intl)num=num.replace(/^00/,'');else if(num[0]==='0')num='961'+num.slice(1)}
- const name=raw.replace(re,'').replace(/[\s,،\-–]+/g,' ').trim();
- const L=['مرحباً'+(name?' '+name:'')+'،','مرفق وصل الحجز رقم '+$('rno').value];
+ const name=B?$('cname').value.replace(/\s+/g,' ').trim():raw.replace(re,'').replace(/[\s,،\-–]+/g,' ').trim();
+ const L=['مرحباً'+(name?' '+name:'')+'،',(B?'مرفق الحجز الفندقي رقم ':'مرفق وصل الحجز رقم ')+$('rno').value];
  if($('hname').value.trim())L.push('الفندق: '+$('hname').value.trim());
  L.push('الدخول: '+dmy($('cin').value)+' | المغادرة: '+dmy($('cout').value));
- if($('amt').value)L.push('المبلغ: $'+$('amt').value+($('rcv').value?' | الواصل: $'+$('rcv').value:'')+' | الباقي: $'+($('rem').value||'0'));
+ if(!B&&$('amt').value)L.push('المبلغ: $'+$('amt').value+($('rcv').value?' | الواصل: $'+$('rcv').value:'')+' | الباقي: $'+($('rem').value||'0'));
  L.push('الفراشة للسياحة والسفر');
  $('wab').href='https://wa.me/'+num+'?text='+encodeURIComponent(L.join('\n'))}
 function showPreview(){
  const T=(id,v)=>$(id).textContent=v;
- T('p_rno',$('rno').value);T('p_bdate',dmy($('bdate').value));mix('p_cname',$('cname').value);mix('p_hname',$('hname').value);
+ T('p_rno',$('rno').value);T('p_bdate',dmy($('bdate').value));mix('p_cname',$('cname').value);mix('p_cphone',$('cphone').value);mix('p_hname',$('hname').value);
  T('p_amt',$('amt').value?'$ '+$('amt').value:'');T('p_rcv',$('rcv').value?'$ '+$('rcv').value:'');T('p_rem',$('rem').value?'$ '+$('rem').value:'');
  const s1=document.querySelector('[data-k="s1"]').checked,s2=document.querySelector('[data-k="s2"]').checked,st=$('p_stamp');
  st.className='paystamp'+(s1?' paid':s2?' unpaid':'');st.innerHTML=s1?'<b>مدفوع</b><i>PAID</i>':s2?'<b>غير مدفوع</b><i>NOT PAID</i>':'';
@@ -382,7 +415,7 @@ function showPreview(){
  T('p_n',$('nights').value);T('p_r',$('rooms').value);T('p_g',$('guests').value);mix('p_notes',$('notes').value);
  document.querySelectorAll('[data-k]').forEach(c=>{const t=document.querySelector('[data-p="'+c.dataset.k+'"]');if(t)t.classList.toggle('on',c.checked)});
  $('formView').style.display='none';$('prevView').style.display='block';$('hint').style.display='none';
- fit();shrinkAll();scrollTo(0,0);saveState();waLink();pdfBlob=null;pdfP=null;setTimeout(()=>{if(pageYOffset<5)getPdf().catch(()=>{})},300)}
+ fit();shrinkAll();scrollTo(0,0);saveState();waLink();history.pushState({v:'prev'},'');pdfBlob=null;pdfP=null;setTimeout(()=>{if(pageYOffset<5)getPdf().catch(()=>{})},300)}
 function backToForm(){$('prevView').style.display='none';$('formView').style.display='block';setAsk(false);scrollTo(0,0)}
 /* PDF export: html2canvas does not follow <use> references to symbols, so inline them in the cloned page first */
 function inlineUses(root,doc){let n=0,u;
@@ -396,7 +429,7 @@ function inlineUses(root,doc){let n=0,u;
   u.replaceWith(g)}}
 let pdfBlob=null,pdfP=null;
 const sayMsg=t=>{const h=$('hint');h.textContent=t;h.style.display=t?'block':'none'};
-const pdfName=()=>'Receipt-'+$('rno').value+'.pdf';
+const pdfName=()=>(MODE==='b'?'Booking-':'Receipt-')+$('rno').value+'.pdf';
 async function makePdf(){
  scrollTo(0,0);
  const cv=await html2canvas($('page'),{scale:2.5,backgroundColor:'#ffffff',logging:false,useCORS:true,windowWidth:1000,windowHeight:1300,scrollX:0,scrollY:0,
@@ -437,7 +470,9 @@ addEventListener('resize',fit);addEventListener('afterprint',fit);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if($('prevView').style.display==='block')shrinkAll()});
 const sx=[...document.querySelectorAll('[data-k="s1"],[data-k="s2"]')];sx.forEach(c=>c.addEventListener('change',()=>{if(c.checked)sx.forEach(o=>{if(o!==c)o.checked=false})}));
 const fv=$('formView');fv.addEventListener('input',saveState);fv.addEventListener('change',saveState);
-init();loadState();
+window.addEventListener('popstate',e=>{const v=e.state&&e.state.v;show(v==='prev'||v==='form'?'form':'home')});
+history.replaceState({v:'home'},'');
+$('homeLogo').src=document.querySelector('.hd img').src;show('home');
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body>
