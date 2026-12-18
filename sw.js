@@ -1,5 +1,5 @@
 /* Al Farasha Receipt – service worker (offline support). Bump V when you change icons/manifest. */
-const V = 'alfarasha-v2';
+const V = 'alfarasha-v3';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 const LIBS = [
   'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
@@ -26,7 +26,7 @@ self.addEventListener('fetch', e => {
   e.respondWith((async () => {
     const c = await caches.open(V);
     if (r.mode === 'navigate') {            // pages: network first (so updates arrive), cache when offline
-      try { const n = await fetch(r); if (n && n.ok) c.put('./index.html', n.clone()); return n; }
+      try { const n = await fetch(r.url, { cache: 'no-store' }); if (n && n.ok) c.put('./index.html', n.clone()); return n; }
       catch (_) { return (await c.match('./index.html')) || (await c.match('./')) || Response.error(); }
     }
     const hit = await c.match(r);            // everything else: cache first

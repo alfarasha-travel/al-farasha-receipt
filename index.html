@@ -28,6 +28,8 @@
 .bar.act>.nrc{grid-column:1/-1}
 .bar.act>button:disabled{opacity:.6}
 .bar.act svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#ver{text-align:center;font-size:11px;color:var(--mut);padding:10px 0 0}
+@media print{#ver{display:none}}
 html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:'Cairo',Tahoma,Arial,sans-serif;padding:14px 10px 40px}
@@ -278,6 +280,7 @@ button.p{background:var(--g);color:#fff}
  </div></div>
 </div>
 
+<div id="ver">v3</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
