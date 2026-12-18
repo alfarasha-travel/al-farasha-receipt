@@ -162,7 +162,7 @@ button.p{background:var(--g);color:#fff}
 <!-- =============== HOME =============== -->
 <div id="homeView" class="home">
  <img id="homeLogo" alt="Al Farasha">
- <h1>Al Farasha Receipt</h1><p>الخدمات الرئيسية</p>
+ <h1>Al Farasha Travel &amp; Tourism</h1><p>الخدمات الرئيسية</p>
  <div class="svc">
   <button class="svcb" onclick="enter('b')"><span class="ic"><svg viewBox="0 0 24 24"><path d="M2 18V6"/><path d="M2 14h20v4"/><path d="M22 14v-2a3 3 0 0 0-3-3h-8v5"/><circle cx="6.5" cy="10.5" r="1.8"/></svg></span><span><b>حجز فندقي</b><i>Hotel Booking</i></span></button>
   <button class="svcb" onclick="enter('r')"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><span><b>وصل استلام</b><i>Receipt</i></span></button>
@@ -217,7 +217,7 @@ button.p{background:var(--g);color:#fff}
   <label><input type="checkbox" data-k="b1"> بدون فطور <small>Without Breakfast</small></label>
   <label><input type="checkbox" data-k="b2"> مع فطور <small>With Breakfast</small></label>
   <label><input type="checkbox" data-k="b3"> فطور حسب الطلب <small>Breakfast on Request</small></label></div></div>
- <div class="card"><h2>الختم <small>Stamp</small></h2><div class="chk">
+ <div class="card only-r"><h2>الختم <small>Stamp</small></h2><div class="chk">
   <label><input type="checkbox" data-k="s1"> مدفوع <small>Paid</small></label>
   <label><input type="checkbox" data-k="s2"> غير مدفوع <small>Not Paid</small></label></div></div>
  <div class="card"><h2>ملاحظات <small>Notes</small></h2><div class="f"><textarea id="notes"></textarea></div></div>
@@ -305,7 +305,7 @@ button.p{background:var(--g);color:#fff}
  </div></div>
 </div>
 
-<div id="ver">v4</div>
+<div id="ver">v5</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -321,7 +321,7 @@ let MODE='r';const KEYS={r:{c:'alfarasha_receipt_counter',s:'alfarasha_form_stat
 const base=y=>y===2026?20261215:y*10000+101;
 function counter(){const y=new Date().getFullYear();let o=null;try{o=JSON.parse(localStorage.getItem(KEYS[MODE].c))}catch(e){}
  if(!o||o.year!==y)o={year:y,n:0};return o}
-function showNo(){const o=counter();$('rno').value=base(o.year)+o.n}
+function showNo(){if(MODE==='b')return;const o=counter();$('rno').value=base(o.year)+o.n}
 
 let asking=false;
 function setAsk(a){asking=a;document.querySelectorAll('.nr').forEach(b=>{b.classList.toggle('ask',a);const t=b.querySelector('.tx')||b;t.textContent=a?'تأكيد: مسح البيانات والانتقال للرقم التالي؟':(MODE==='b'?'حجز جديد':'إيصال جديد')});
@@ -334,8 +334,8 @@ function newReceipt(){
  clearForm();
  backToForm();init()}
 
-const FIDS=['bdate','cname','cphone','hname','amt','words','rcv','cin','nights','cout','rooms','guests','notes'];
-function saveState(){try{const v={},c={};FIDS.forEach(id=>v[id]=$(id).value);
+const FIDS=['rno','bdate','cname','cphone','hname','amt','words','rcv','cin','nights','cout','rooms','guests','notes'];
+function saveState(){try{const v={},c={};FIDS.forEach(id=>{if(id!=='rno'||MODE==='b')v[id]=$(id).value});
  document.querySelectorAll('#formView [data-k]').forEach(e=>c[e.dataset.k]=e.checked);
  localStorage.setItem(KEYS[MODE].s,JSON.stringify({v,c}))}catch(e){}}
 function loadState(){try{const st=JSON.parse(localStorage.getItem(KEYS[MODE].s));if(!st)return;
@@ -346,7 +346,8 @@ function clearForm(){document.querySelectorAll('#formView input:not([readonly]):
  document.querySelectorAll('#formView input[type=checkbox]').forEach(e=>e.checked=false)}
 /* two services share one form + one receipt page; MODE 'r' = receipt, 'b' = hotel booking */
 function applyMode(){document.body.classList.remove('m-r','m-b');document.body.classList.add('m-'+MODE);
- document.querySelectorAll('[data-r]').forEach(e=>e.textContent=e.dataset[MODE]);setAsk(false)}
+ document.querySelectorAll('[data-r]').forEach(e=>e.textContent=e.dataset[MODE]);
+ $('rno').readOnly=MODE!=='b';$('rno').dir='ltr';$('rno').placeholder=MODE==='b'?'رقم الحجز من الفندق':'';setAsk(false)}
 function show(v){$('homeView').style.display=v==='home'?'block':'none';$('formView').style.display=v==='form'?'block':'none';
  $('prevView').style.display=v==='prev'?'block':'none';$('hint').style.display='none';scrollTo(0,0)}
 function enter(m){MODE=m;clearForm();applyMode();init();loadState();show('form');history.pushState({v:'form'},'')}
@@ -397,7 +398,7 @@ function waLink(){
  if(m){const ph=m[1].trim(),intl=/^(\+|00)/.test(ph);num=ph.replace(/\D/g,'');
   if(intl)num=num.replace(/^00/,'');else if(num[0]==='0')num='961'+num.slice(1)}
  const name=B?$('cname').value.replace(/\s+/g,' ').trim():raw.replace(re,'').replace(/[\s,،\-–]+/g,' ').trim();
- const L=['مرحباً'+(name?' '+name:'')+'،',(B?'مرفق الحجز الفندقي رقم ':'مرفق وصل الحجز رقم ')+$('rno').value];
+ const L=['مرحباً'+(name?' '+name:'')+'،',B?('مرفق الحجز الفندقي'+($('rno').value.trim()?' رقم '+$('rno').value.trim():'')):'مرفق وصل الحجز رقم '+$('rno').value];
  if($('hname').value.trim())L.push('الفندق: '+$('hname').value.trim());
  L.push('الدخول: '+dmy($('cin').value)+' | المغادرة: '+dmy($('cout').value));
  if(!B&&$('amt').value)L.push('المبلغ: $'+$('amt').value+($('rcv').value?' | الواصل: $'+$('rcv').value:'')+' | الباقي: $'+($('rem').value||'0'));
@@ -407,7 +408,7 @@ function showPreview(){
  const T=(id,v)=>$(id).textContent=v;
  T('p_rno',$('rno').value);T('p_bdate',dmy($('bdate').value));mix('p_cname',$('cname').value);mix('p_cphone',$('cphone').value);mix('p_hname',$('hname').value);
  T('p_amt',$('amt').value?'$ '+$('amt').value:'');T('p_rcv',$('rcv').value?'$ '+$('rcv').value:'');T('p_rem',$('rem').value?'$ '+$('rem').value:'');
- const s1=document.querySelector('[data-k="s1"]').checked,s2=document.querySelector('[data-k="s2"]').checked,st=$('p_stamp');
+ const s1=MODE==='r'&&document.querySelector('[data-k="s1"]').checked,s2=MODE==='r'&&document.querySelector('[data-k="s2"]').checked,st=$('p_stamp');
  st.className='paystamp'+(s1?' paid':s2?' unpaid':'');st.innerHTML=s1?'<b>مدفوع</b><i>PAID</i>':s2?'<b>غير مدفوع</b><i>NOT PAID</i>':'';
  const w=$('words').value.split('\n');$('p_words').innerHTML='';
  w.forEach(l=>{const d=document.createElement('div');d.textContent=l;$('p_words').appendChild(d)});
@@ -429,7 +430,7 @@ function inlineUses(root,doc){let n=0,u;
   u.replaceWith(g)}}
 let pdfBlob=null,pdfP=null;
 const sayMsg=t=>{const h=$('hint');h.textContent=t;h.style.display=t?'block':'none'};
-const pdfName=()=>(MODE==='b'?'Booking-':'Receipt-')+$('rno').value+'.pdf';
+const pdfName=()=>(MODE==='b'?'Hotel Booking':'Receipt')+($('rno').value.trim()?'-'+$('rno').value.trim():'')+'.pdf';
 async function makePdf(){
  scrollTo(0,0);
  const cv=await html2canvas($('page'),{scale:2.5,backgroundColor:'#ffffff',logging:false,useCORS:true,windowWidth:1000,windowHeight:1300,scrollX:0,scrollY:0,
