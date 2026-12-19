@@ -44,6 +44,16 @@
 .svcb i{display:block;font-style:normal;font-size:14px;color:var(--mut);font-weight:600;direction:ltr;text-align:right}
 .fh{font-size:20px;font-weight:900;text-align:center;margin:2px 0 12px}
 .m-b .grp{margin-top:30px}.m-b .notes{min-height:44px}.m-b .cnt{margin-top:8px}
+.opt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.opt .pw{display:none;align-items:center;gap:4px;border:1.5px solid var(--g);border-radius:8px;background:var(--fld);direction:ltr;padding:0 8px;height:38px}
+.opt.on .pw{display:flex}
+.m-b .opt .pw,.m-b .pa{display:none!important}
+.chk .opt .pw input{width:86px;height:32px;border:0;background:transparent;color:var(--ink);font:700 16px 'Cairo',Tahoma,sans-serif;text-align:center;outline:0}
+.chk .opt .pw b{font-size:16px}
+.nt{font-size:12.5px;color:var(--mut);margin:-4px 0 12px}
+.ck{position:relative}
+.pa{display:none;position:absolute;right:0;bottom:-19px;height:20px;padding:0 9px;background:#fbe9c3;border:1.5px solid var(--g);border-radius:10px;font:800 12.5px/17px 'Cairo',Tahoma,sans-serif;white-space:nowrap;color:#1d1d1d;z-index:2}
+.m-r .grp{height:62px;padding-top:18px}
 html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:'Cairo',Tahoma,Arial,sans-serif;padding:14px 10px 40px}
@@ -84,7 +94,7 @@ button.p{background:var(--g);color:#fff}
 .wm{position:absolute;left:50%;top:560px;width:520px;transform:translate(-50%,-50%);opacity:.07;pointer-events:none;mix-blend-mode:multiply}
 .in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;padding:10px 24px 6px}
 .in>*{flex-shrink:0}
-.hd{display:grid;grid-template-columns:1fr 200px 1fr;align-items:start;height:180px}
+.hd{display:grid;grid-template-columns:1fr 200px 1fr;align-items:start;height:172px}
 .hd .l{text-align:left}.hd .r{text-align:right}
 .hd h1{font-weight:900;font-size:30px;line-height:1.05;letter-spacing:.3px;margin-top:26px}
 .hd .ln{border-bottom:2px solid var(--g);padding-bottom:6px;margin-bottom:6px}
@@ -92,13 +102,13 @@ button.p{background:var(--g);color:#fff}
 .hd .ar2{font-weight:800;font-size:23px;line-height:1.2}
 .ph{font-weight:600;font-size:17px;line-height:1.3}
 .pl,.pr{display:grid;grid-template-columns:auto auto;column-gap:7px}.pl{justify-content:start}.pr{justify-content:end}.pr>div{text-align:left}.pl>span,.pr>span{font-weight:800}
-.hd img{height:180px;width:auto;justify-self:center}
-.ttl{position:relative;margin:0 0 8px;height:54px}
+.hd img{height:172px;width:auto;justify-self:center}
+.ttl{position:relative;margin:0 0 4px;height:54px}
 .ttl .t{position:absolute;left:60px;right:60px;top:6px;height:40px;border-top:2px solid var(--g);border-bottom:2px solid var(--g);border-radius:22px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;gap:8px;white-space:nowrap}
 .ttl .o{position:absolute;top:0;width:60px;height:54px}
 .ttl:before{content:"";position:absolute;left:250px;right:250px;bottom:4px;border-top:1.5px solid var(--g)}
 .ttl:after{content:"";position:absolute;left:50%;bottom:0;width:9px;height:9px;background:#c9a24a;transform:translateX(-50%) rotate(45deg)}
-.row{display:grid;grid-template-columns:192px 1fr 192px;height:34px;margin-bottom:6px}
+.row{display:grid;grid-template-columns:192px 1fr 192px;height:34px;margin-bottom:5px}
 .lb{background:var(--gl0,#fbe9c3);border:1.5px solid var(--g);display:block;line-height:31px;white-space:nowrap;overflow:hidden;padding:0 12px;font-weight:700;font-size:14.5px}
 .lb.e{border-radius:3px 0 0 3px;text-align:left}
 .lb.a{border-radius:0 3px 3px 0;text-align:right;font-size:15.5px}
@@ -190,6 +200,7 @@ button.p{background:var(--g);color:#fff}
  </div>
 
  <div class="card only-r"><h2>المبلغ <small>Amount</small></h2>
+  <p class="nt">إذا أدخلت مبالغ للخيارات (نوع الغرفة / الإطلالة / الفطور) يُحسب المجموع هنا تلقائياً.</p>
   <div class="g2">
    <div class="f"><label>المبلغ بالأرقام <span>Amount ($)</span></label><div class="amw"><b>$</b><input id="amt" inputmode="decimal" autocomplete="off"></div></div>
    <div class="f"><label>المبلغ بالحروف <span>Amount in Words</span></label><textarea id="words" spellcheck="false"></textarea></div>
@@ -211,17 +222,17 @@ button.p{background:var(--g);color:#fff}
  </div>
 
  <div class="card"><h2>نوع الغرفة <small>Room Type</small></h2><div class="chk">
-  <label><input type="checkbox" data-k="r1"> غرفة عادية <small>Standard Room</small></label>
-  <label><input type="checkbox" data-k="r2"> سويت غرفة وصالة <small>1-Bed Suite</small></label>
-  <label><input type="checkbox" data-k="r3"> سويت غرفتان وصالة <small>2-Bed Suite</small></label></div></div>
+  <span class="opt"><label><input type="checkbox" data-k="r1"> غرفة عادية <small>Standard Room</small></label><span class="pw"><b>$</b><input class="pr" data-pk="r1" inputmode="decimal" autocomplete="off" placeholder="0"></span></span>
+  <span class="opt"><label><input type="checkbox" data-k="r2"> سويت غرفة وصالة <small>1-Bed Suite</small></label><span class="pw"><b>$</b><input class="pr" data-pk="r2" inputmode="decimal" autocomplete="off" placeholder="0"></span></span>
+  <span class="opt"><label><input type="checkbox" data-k="r3"> سويت غرفتان وصالة <small>2-Bed Suite</small></label><span class="pw"><b>$</b><input class="pr" data-pk="r3" inputmode="decimal" autocomplete="off" placeholder="0"></span></span></div></div>
  <div class="card"><h2>الإطلالة <small>View</small></h2><div class="chk">
-  <label><input type="checkbox" data-k="v1"> إطلالة مدينة <small>City View</small></label>
-  <label><input type="checkbox" data-k="v2"> إطلالة جزئية على البحر <small>Partial Sea View</small></label>
-  <label><input type="checkbox" data-k="v3"> إطلالة كاملة على البحر <small>Full Sea View</small></label></div></div>
+  <span class="opt"><label><input type="checkbox" data-k="v1"> إطلالة مدينة <small>City View</small></label><span class="pw"><b>$</b><input class="pr" data-pk="v1" inputmode="decimal" autocomplete="off" placeholder="0"></span></span>
+  <span class="opt"><label><input type="checkbox" data-k="v2"> إطلالة جزئية على البحر <small>Partial Sea View</small></label><span class="pw"><b>$</b><input class="pr" data-pk="v2" inputmode="decimal" autocomplete="off" placeholder="0"></span></span>
+  <span class="opt"><label><input type="checkbox" data-k="v3"> إطلالة كاملة على البحر <small>Full Sea View</small></label><span class="pw"><b>$</b><input class="pr" data-pk="v3" inputmode="decimal" autocomplete="off" placeholder="0"></span></span></div></div>
  <div class="card"><h2>الفطور <small>Breakfast</small></h2><div class="chk">
-  <label><input type="checkbox" data-k="b1"> بدون فطور <small>Without Breakfast</small></label>
-  <label><input type="checkbox" data-k="b2"> مع فطور <small>With Breakfast</small></label>
-  <label><input type="checkbox" data-k="b3"> فطور حسب الطلب <small>Breakfast on Request</small></label></div></div>
+  <span class="opt"><label><input type="checkbox" data-k="b1"> بدون فطور <small>Without Breakfast</small></label><span class="pw"><b>$</b><input class="pr" data-pk="b1" inputmode="decimal" autocomplete="off" placeholder="0"></span></span>
+  <span class="opt"><label><input type="checkbox" data-k="b2"> مع فطور <small>With Breakfast</small></label><span class="pw"><b>$</b><input class="pr" data-pk="b2" inputmode="decimal" autocomplete="off" placeholder="0"></span></span>
+  <span class="opt"><label><input type="checkbox" data-k="b3"> فطور حسب الطلب <small>Breakfast on Request</small></label><span class="pw"><b>$</b><input class="pr" data-pk="b3" inputmode="decimal" autocomplete="off" placeholder="0"></span></span></div></div>
  <div class="card only-r"><h2>الختم <small>Stamp</small></h2><div class="chk">
   <label><input type="checkbox" data-k="s1"> مدفوع <small>Paid</small></label>
   <label><input type="checkbox" data-k="s2"> غير مدفوع <small>Not Paid</small></label></div></div>
@@ -282,16 +293,16 @@ button.p{background:var(--g);color:#fff}
    </div>
 
    <div class="grp"><div class="gt">Room Type / نوع الغرفة</div>
-    <div class="ck"><span class="tx"><b>سويت غرفتان وصالة</b><em>2-Bed Suite</em></span><i class="cb" data-p="r3"></i></div>
-    <div class="ck"><span class="tx"><b>سويت غرفة وصالة</b><em>1-Bed Suite</em></span><i class="cb" data-p="r2"></i></div>
-    <div class="ck"><span class="tx"><b>غرفة عادية</b><em>Standard Room</em></span><i class="cb" data-p="r1"></i></div></div>
+    <div class="ck"><span class="tx"><b>سويت غرفتان وصالة</b><em>2-Bed Suite</em></span><i class="cb" data-p="r3"></i><span class="pa" data-pa="r3"></span></div>
+    <div class="ck"><span class="tx"><b>سويت غرفة وصالة</b><em>1-Bed Suite</em></span><i class="cb" data-p="r2"></i><span class="pa" data-pa="r2"></span></div>
+    <div class="ck"><span class="tx"><b>غرفة عادية</b><em>Standard Room</em></span><i class="cb" data-p="r1"></i><span class="pa" data-pa="r1"></span></div></div>
    <div class="grp"><div class="gt">View / الإطلالة</div>
-    <div class="ck"><span class="tx"><b>إطلالة كاملة على البحر</b><em>Full Sea View</em></span><i class="cb" data-p="v3"></i></div>
-    <div class="ck"><span class="tx"><b>إطلالة جزئية على البحر</b><em>Partial Sea View</em></span><i class="cb" data-p="v2"></i></div>
-    <div class="ck"><span class="tx"><b>إطلالة مدينة</b><em>City View</em></span><i class="cb" data-p="v1"></i></div></div>
+    <div class="ck"><span class="tx"><b>إطلالة كاملة على البحر</b><em>Full Sea View</em></span><i class="cb" data-p="v3"></i><span class="pa" data-pa="v3"></span></div>
+    <div class="ck"><span class="tx"><b>إطلالة جزئية على البحر</b><em>Partial Sea View</em></span><i class="cb" data-p="v2"></i><span class="pa" data-pa="v2"></span></div>
+    <div class="ck"><span class="tx"><b>إطلالة مدينة</b><em>City View</em></span><i class="cb" data-p="v1"></i><span class="pa" data-pa="v1"></span></div></div>
    <div class="grp bf"><div class="gt">Breakfast / الفطور</div>
-    <div class="ck"><span class="tx"><b>فطور حسب الطلب</b><em>Breakfast on Request</em></span><i class="cb" data-p="b3"></i></div><div class="ck"><span class="tx"><b>مع فطور</b><em>With Breakfast</em></span><i class="cb" data-p="b2"></i></div>
-    <div class="ck"><span class="tx"><b>بدون فطور</b><em>Without Breakfast</em></span><i class="cb" data-p="b1"></i></div></div>
+    <div class="ck"><span class="tx"><b>فطور حسب الطلب</b><em>Breakfast on Request</em></span><i class="cb" data-p="b3"></i><span class="pa" data-pa="b3"></span></div><div class="ck"><span class="tx"><b>مع فطور</b><em>With Breakfast</em></span><i class="cb" data-p="b2"></i><span class="pa" data-pa="b2"></span></div>
+    <div class="ck"><span class="tx"><b>بدون فطور</b><em>Without Breakfast</em></span><i class="cb" data-p="b1"></i><span class="pa" data-pa="b1"></span></div></div>
 
    <div class="notes"><div class="lb e" style="border-radius:0">Notes</div><div class="nv" id="p_notes"></div><div class="lb a">الملاحظات</div></div>
 
@@ -311,7 +322,7 @@ button.p{background:var(--g);color:#fff}
  </div></div>
 </div>
 
-<div id="ver">v9</div>
+<div id="ver">v10</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -343,11 +354,13 @@ function newReceipt(){
 const FIDS=['rno','bdate','cname','ccountry','cphone','hname','amt','words','rcv','cin','nights','cout','rooms','guests','notes'];
 function saveState(){try{const v={},c={};FIDS.forEach(id=>{if(id!=='rno'||MODE==='b')v[id]=$(id).value});
  document.querySelectorAll('#formView [data-k]').forEach(e=>c[e.dataset.k]=e.checked);
- localStorage.setItem(KEYS[MODE].s,JSON.stringify({v,c}))}catch(e){}}
+ const p={};document.querySelectorAll('#formView .pr').forEach(e=>p[e.dataset.pk]=e.value);
+ localStorage.setItem(KEYS[MODE].s,JSON.stringify({v,c,p}))}catch(e){}}
 function loadState(){try{const st=JSON.parse(localStorage.getItem(KEYS[MODE].s));if(!st)return;
  Object.entries(st.v||{}).forEach(([id,val])=>{if($(id)&&val!=null)$(id).value=val});
  document.querySelectorAll('#formView [data-k]').forEach(e=>{if(st.c&&e.dataset.k in st.c)e.checked=!!st.c[e.dataset.k]});
- calcRem()}catch(e){}}
+ Object.entries(st.p||{}).forEach(([k,val])=>{const e=document.querySelector('.pr[data-pk="'+k+'"]');if(e)e.value=val});
+ refreshOpts();calcTotal();calcRem()}catch(e){}}
 /* booking -> receipt: copies the shared data; booking number stays out, phone goes on its own line under the name */
 let convAsk=false;
 function setConv(a){convAsk=a;const b=$('convb');if(b)b.querySelector('span').textContent=a?'يوجد وصل غير منتهٍ سيُستبدل — اضغط للتأكيد':'تحويل إلى وصل استلام'}
@@ -362,8 +375,20 @@ function convertToReceipt(){
  document.querySelectorAll('#formView [data-k]').forEach(e=>{if(/^[rvb]\d$/.test(e.dataset.k))c[e.dataset.k]=e.checked});
  try{localStorage.setItem(KEYS.r.s,JSON.stringify({v,c}))}catch(e){}
  enter('r')}
-function clearForm(){document.querySelectorAll('#formView input:not([readonly]):not([type=checkbox]),#formView textarea').forEach(e=>e.value='');
- document.querySelectorAll('#formView input[type=checkbox]').forEach(e=>e.checked=false)}
+/* price per selected option -> total in "Amount ($)" */
+let autoAmt=false;
+function cleanMoney(v){let t=v.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^0-9.]/g,'');const i=t.indexOf('.');
+ if(i>-1)t=t.slice(0,i+1)+t.slice(i+1).replace(/\./g,'').slice(0,2);const [ip,dp]=t.split('.');
+ const f=(ip||'').replace(/\B(?=(\d{3})+(?!\d))/g,',');return dp!==undefined?f+'.'+dp:f}
+function refreshOpts(){document.querySelectorAll('.opt').forEach(o=>{const cb=o.querySelector('input[type=checkbox]');if(cb)o.classList.toggle('on',cb.checked)})}
+function calcTotal(){let sum=0,any=false;
+ document.querySelectorAll('#formView .pr').forEach(p=>{const cb=document.querySelector('#formView [data-k="'+p.dataset.pk+'"]');if(cb&&cb.checked&&num(p.value)>0){sum+=num(p.value);any=true}});
+ const a=$('amt');
+ if(any){a.value=(Math.round(sum*100)/100).toLocaleString('en-US',{maximumFractionDigits:2});a.readOnly=true;autoAmt=true}
+ else{a.readOnly=false;if(autoAmt){a.value='';autoAmt=false}}
+ words();calcRem()}
+function clearForm(){$('amt').readOnly=false;autoAmt=false;document.querySelectorAll('#formView input:not([readonly]):not([type=checkbox]),#formView textarea').forEach(e=>e.value='');
+ document.querySelectorAll('#formView input[type=checkbox]').forEach(e=>e.checked=false);refreshOpts()}
 /* two services share one form + one receipt page; MODE 'r' = receipt, 'b' = hotel booking */
 function applyMode(){document.body.classList.remove('m-r','m-b');document.body.classList.add('m-'+MODE);
  document.querySelectorAll('[data-r]').forEach(e=>e.textContent=e.dataset[MODE]);
@@ -435,7 +460,9 @@ function showPreview(){
  w.forEach(l=>{const d=document.createElement('div');d.textContent=l;$('p_words').appendChild(d)});
  T('p_cout',dmy($('cout').value));T('p_cin',dmy($('cin').value));
  T('p_n',$('nights').value);T('p_r',$('rooms').value);T('p_g',$('guests').value);mix('p_notes',$('notes').value);
- document.querySelectorAll('[data-k]').forEach(c=>{const t=document.querySelector('[data-p="'+c.dataset.k+'"]');if(t){t.classList.toggle('on',c.checked);t.innerHTML=c.checked?TICK:''}});
+ document.querySelectorAll('[data-k]').forEach(c=>{const t=document.querySelector('[data-p="'+c.dataset.k+'"]');if(t){t.classList.toggle('on',c.checked);t.innerHTML=c.checked?TICK:''}
+  const pa=document.querySelector('[data-pa="'+c.dataset.k+'"]'),pe=document.querySelector('#formView .pr[data-pk="'+c.dataset.k+'"]');
+  if(pa){const v=c.checked&&pe&&pe.value.trim()?'$ '+pe.value.trim():'';pa.textContent=v;pa.style.display=v?'block':'none'}});
  $('formView').style.display='none';$('prevView').style.display='block';$('hint').style.display='none';
  fit();shrinkAll();scrollTo(0,0);setConv(false);saveState();history.pushState({v:'prev'},'');pdfBlob=null;pdfP=null;setTimeout(()=>{if(pageYOffset<5)getPdf().catch(()=>{})},300)}
 function backToForm(){$('prevView').style.display='none';$('formView').style.display='block';setAsk(false);scrollTo(0,0)}
@@ -491,6 +518,9 @@ function shrinkAll(){const ov=e=>e.scrollWidth>e.clientWidth+1||(e.id==='p_cname
 addEventListener('resize',fit);addEventListener('afterprint',fit);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if($('prevView').style.display==='block')shrinkAll()});
 const sx=[...document.querySelectorAll('[data-k="s1"],[data-k="s2"]')];sx.forEach(c=>c.addEventListener('change',()=>{if(c.checked)sx.forEach(o=>{if(o!==c)o.checked=false})}));
+const fv0=$('formView');
+fv0.addEventListener('input',e=>{if(e.target.classList&&e.target.classList.contains('pr')){e.target.value=cleanMoney(e.target.value);calcTotal()}});
+fv0.addEventListener('change',e=>{const t=e.target,o=t.closest&&t.closest('.opt');if(o&&t.type==='checkbox'){o.classList.toggle('on',t.checked);if(!t.checked)o.querySelector('.pr').value='';calcTotal()}});
 const fv=$('formView');fv.addEventListener('input',saveState);fv.addEventListener('change',saveState);
 window.addEventListener('popstate',e=>{const v=e.state&&e.state.v;show(v==='prev'||v==='form'?'form':'home')});
 history.replaceState({v:'home'},'');
