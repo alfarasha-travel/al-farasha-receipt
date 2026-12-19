@@ -24,6 +24,7 @@
 .bar.act>.p{background:var(--g);border-color:var(--g);color:#fff}
 .bar.act>.wa{background:#25D366;border-color:#25D366;color:#fff}
 .bar.act>a.wa{display:flex;font-size:16.5px;gap:8px}.bar.act>.wa span{white-space:nowrap}
+.bar.act>.nr{grid-column:1/-1}
 .bar.act>.nr.ask{grid-column:1/-1;background:#c0392b;border-color:#c0392b;color:#fff}
 .bar.act>.nrc{grid-column:1/-1}
 .bar.act>.conv{grid-column:1/-1;border-style:dashed;border-width:2px}
@@ -120,7 +121,8 @@ button.p{background:var(--g);color:#fff}
 .ck{display:flex;align-items:center;justify-content:flex-end;gap:9px;white-space:nowrap}
 .ck .tx{display:block;text-align:right}.ck .tx b{display:block;font-size:14.5px;font-weight:700;line-height:1.2}.ck .tx em{display:block;font-style:normal;direction:ltr;text-align:right;font-size:12.5px;font-weight:600;line-height:1.2;color:#444}
 .cb{width:21px;height:21px;border:1.8px solid #222;border-radius:5px;background:#fff;display:grid;place-items:center;flex:none;font-style:normal;font-size:17px;line-height:1}
-.cb.on{background-color:#c9a24a;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.5 12.5l5 5 10-11' fill='none' stroke='%23111' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-size:82%;background-position:center;background-repeat:no-repeat;border-color:#7a5c12}
+.cb.on{background-color:#c9a24a;border-color:#7a5c12}
+.cb img{width:82%;height:82%;display:block}
 .cb.on:after{content:none}
 .notes{display:grid;grid-template-columns:62px 1fr 92px;margin:16px 0 8px;border:1.5px solid var(--g);border-radius:3px;min-height:44px}
 .notes .lb{display:flex;align-items:center;border:0;border-right:1.5px solid var(--g);border-radius:0;font-size:15px}
@@ -235,9 +237,8 @@ button.p{background:var(--g);color:#fff}
   <button class="p" id="shb" onclick="sharePdf()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>مشاركة PDF</span></button>
   <button onclick="window.print()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>طباعة</span></button>
   <button onclick="backToForm()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>تعديل</span></button>
-  <a class="wa" id="wab" target="_blank" rel="noopener noreferrer" href="https://wa.me/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg><span>رسالة واتساب</span></a>
-  <button class="conv only-b" id="convb" onclick="convertToReceipt()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg><span>تحويل إلى وصل استلام</span></button>
   <button class="nr" onclick="newReceipt()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="tx">إيصال جديد</span></button>
+  <button class="conv only-b" id="convb" onclick="convertToReceipt()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg><span>تحويل إلى وصل استلام</span></button>
   <button class="nrc" style="display:none" onclick="cancelNew()"><span>إلغاء</span></button>
  </div>
  <div id="hint"></div>
@@ -310,7 +311,7 @@ button.p{background:var(--g);color:#fff}
  </div></div>
 </div>
 
-<div id="ver">v8</div>
+<div id="ver">v9</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -408,6 +409,7 @@ function words(){const raw=$('amt').value.replace(/,/g,'').trim(),v=parseFloat(r
  e.target.value=dp!==undefined?f+'.'+dp:f;words();calcRem()}));
 
 /* Preview */
+const TICK='<img alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4.5%2012.5l5%205%2010-11%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">';
 function mix(id,txt){const el=$(id),w=document.createElement('span'),re=/(\+?\d[\d\s\-().]{4,}\d)/;el.textContent='';
  txt.split(re).forEach(p=>{if(!p)return;if(re.test(p)){const b=document.createElement('bdi');b.dir='ltr';b.textContent=p;w.appendChild(b)}else w.appendChild(document.createTextNode(p))});el.appendChild(w)}
 /* WhatsApp: opens the client's chat (number taken from the client field) with a ready message; the saved PDF is attached by hand */
@@ -433,9 +435,9 @@ function showPreview(){
  w.forEach(l=>{const d=document.createElement('div');d.textContent=l;$('p_words').appendChild(d)});
  T('p_cout',dmy($('cout').value));T('p_cin',dmy($('cin').value));
  T('p_n',$('nights').value);T('p_r',$('rooms').value);T('p_g',$('guests').value);mix('p_notes',$('notes').value);
- document.querySelectorAll('[data-k]').forEach(c=>{const t=document.querySelector('[data-p="'+c.dataset.k+'"]');if(t)t.classList.toggle('on',c.checked)});
+ document.querySelectorAll('[data-k]').forEach(c=>{const t=document.querySelector('[data-p="'+c.dataset.k+'"]');if(t){t.classList.toggle('on',c.checked);t.innerHTML=c.checked?TICK:''}});
  $('formView').style.display='none';$('prevView').style.display='block';$('hint').style.display='none';
- fit();shrinkAll();scrollTo(0,0);setConv(false);saveState();waLink();history.pushState({v:'prev'},'');pdfBlob=null;pdfP=null;setTimeout(()=>{if(pageYOffset<5)getPdf().catch(()=>{})},300)}
+ fit();shrinkAll();scrollTo(0,0);setConv(false);saveState();history.pushState({v:'prev'},'');pdfBlob=null;pdfP=null;setTimeout(()=>{if(pageYOffset<5)getPdf().catch(()=>{})},300)}
 function backToForm(){$('prevView').style.display='none';$('formView').style.display='block';setAsk(false);scrollTo(0,0)}
 /* PDF export: html2canvas does not follow <use> references to symbols, so inline them in the cloned page first */
 function inlineUses(root,doc){let n=0,u;
