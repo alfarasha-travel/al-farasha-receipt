@@ -1,5 +1,5 @@
 /* Al Farasha Receipt – service worker (offline support). Bump V when you change icons/manifest. */
-const V = 'alfarasha-v10';
+const V = 'alfarasha-v11';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 const LIBS = [
   'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',

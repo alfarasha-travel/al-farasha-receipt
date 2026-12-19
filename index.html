@@ -200,7 +200,7 @@ button.p{background:var(--g);color:#fff}
  </div>
 
  <div class="card only-r"><h2>المبلغ <small>Amount</small></h2>
-  <p class="nt">إذا أدخلت مبالغ للخيارات (نوع الغرفة / الإطلالة / الفطور) يُحسب المجموع هنا تلقائياً.</p>
+  <p class="nt">إذا أدخلت مبالغ للخيارات (نوع الغرفة / الإطلالة / الفطور) يُحسب المجموع هنا تلقائياً، ويمكنك تعديله يدوياً (مثلاً بعد خصم).</p>
   <div class="g2">
    <div class="f"><label>المبلغ بالأرقام <span>Amount ($)</span></label><div class="amw"><b>$</b><input id="amt" inputmode="decimal" autocomplete="off"></div></div>
    <div class="f"><label>المبلغ بالحروف <span>Amount in Words</span></label><textarea id="words" spellcheck="false"></textarea></div>
@@ -322,7 +322,7 @@ button.p{background:var(--g);color:#fff}
  </div></div>
 </div>
 
-<div id="ver">v10</div>
+<div id="ver">v11</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -360,7 +360,7 @@ function loadState(){try{const st=JSON.parse(localStorage.getItem(KEYS[MODE].s))
  Object.entries(st.v||{}).forEach(([id,val])=>{if($(id)&&val!=null)$(id).value=val});
  document.querySelectorAll('#formView [data-k]').forEach(e=>{if(st.c&&e.dataset.k in st.c)e.checked=!!st.c[e.dataset.k]});
  Object.entries(st.p||{}).forEach(([k,val])=>{const e=document.querySelector('.pr[data-pk="'+k+'"]');if(e)e.value=val});
- refreshOpts();calcTotal();calcRem()}catch(e){}}
+ refreshOpts();words();calcRem()}catch(e){}}
 /* booking -> receipt: copies the shared data; booking number stays out, phone goes on its own line under the name */
 let convAsk=false;
 function setConv(a){convAsk=a;const b=$('convb');if(b)b.querySelector('span').textContent=a?'يوجد وصل غير منتهٍ سيُستبدل — اضغط للتأكيد':'تحويل إلى وصل استلام'}
@@ -384,8 +384,8 @@ function refreshOpts(){document.querySelectorAll('.opt').forEach(o=>{const cb=o.
 function calcTotal(){let sum=0,any=false;
  document.querySelectorAll('#formView .pr').forEach(p=>{const cb=document.querySelector('#formView [data-k="'+p.dataset.pk+'"]');if(cb&&cb.checked&&num(p.value)>0){sum+=num(p.value);any=true}});
  const a=$('amt');
- if(any){a.value=(Math.round(sum*100)/100).toLocaleString('en-US',{maximumFractionDigits:2});a.readOnly=true;autoAmt=true}
- else{a.readOnly=false;if(autoAmt){a.value='';autoAmt=false}}
+ if(any){a.value=(Math.round(sum*100)/100).toLocaleString('en-US',{maximumFractionDigits:2});autoAmt=true}
+ else{if(autoAmt){a.value='';autoAmt=false}}
  words();calcRem()}
 function clearForm(){$('amt').readOnly=false;autoAmt=false;document.querySelectorAll('#formView input:not([readonly]):not([type=checkbox]),#formView textarea').forEach(e=>e.value='');
  document.querySelectorAll('#formView input[type=checkbox]').forEach(e=>e.checked=false);refreshOpts()}
@@ -393,7 +393,8 @@ function clearForm(){$('amt').readOnly=false;autoAmt=false;document.querySelecto
 function applyMode(){document.body.classList.remove('m-r','m-b');document.body.classList.add('m-'+MODE);
  document.querySelectorAll('[data-r]').forEach(e=>e.textContent=e.dataset[MODE]);
  setConv(false);$('rno').readOnly=MODE!=='b';$('rno').dir='ltr';$('rno').placeholder=MODE==='b'?'رقم الحجز من الفندق':'';setAsk(false)}
-function show(v){$('homeView').style.display=v==='home'?'block':'none';$('formView').style.display=v==='form'?'block':'none';
+function saveView(v){try{localStorage.setItem('alfarasha_view',JSON.stringify({m:MODE,v}))}catch(e){}}
+function show(v){saveView(v);$('homeView').style.display=v==='home'?'block':'none';$('formView').style.display=v==='form'?'block':'none';
  $('prevView').style.display=v==='prev'?'block':'none';$('hint').style.display='none';scrollTo(0,0)}
 function enter(m){MODE=m;clearForm();applyMode();init();loadState();show('form');history.pushState({v:'form'},'')}
 function goHome(){saveState();setAsk(false);show('home');history.pushState({v:'home'},'')}
@@ -464,8 +465,8 @@ function showPreview(){
   const pa=document.querySelector('[data-pa="'+c.dataset.k+'"]'),pe=document.querySelector('#formView .pr[data-pk="'+c.dataset.k+'"]');
   if(pa){const v=c.checked&&pe&&pe.value.trim()?'$ '+pe.value.trim():'';pa.textContent=v;pa.style.display=v?'block':'none'}});
  $('formView').style.display='none';$('prevView').style.display='block';$('hint').style.display='none';
- fit();shrinkAll();scrollTo(0,0);setConv(false);saveState();history.pushState({v:'prev'},'');pdfBlob=null;pdfP=null;setTimeout(()=>{if(pageYOffset<5)getPdf().catch(()=>{})},300)}
-function backToForm(){$('prevView').style.display='none';$('formView').style.display='block';setAsk(false);scrollTo(0,0)}
+ fit();shrinkAll();scrollTo(0,0);setConv(false);saveState();saveView('prev');history.pushState({v:'prev'},'');pdfBlob=null;pdfP=null;setTimeout(()=>{if(pageYOffset<5)getPdf().catch(()=>{})},300)}
+function backToForm(){saveView('form');$('prevView').style.display='none';$('formView').style.display='block';setAsk(false);scrollTo(0,0)}
 /* PDF export: html2canvas does not follow <use> references to symbols, so inline them in the cloned page first */
 function inlineUses(root,doc){let n=0,u;
  while((u=root.querySelector('use'))&&n++<500){
@@ -519,12 +520,16 @@ addEventListener('resize',fit);addEventListener('afterprint',fit);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if($('prevView').style.display==='block')shrinkAll()});
 const sx=[...document.querySelectorAll('[data-k="s1"],[data-k="s2"]')];sx.forEach(c=>c.addEventListener('change',()=>{if(c.checked)sx.forEach(o=>{if(o!==c)o.checked=false})}));
 const fv0=$('formView');
-fv0.addEventListener('input',e=>{if(e.target.classList&&e.target.classList.contains('pr')){e.target.value=cleanMoney(e.target.value);calcTotal()}});
+fv0.addEventListener('input',e=>{if(e.target.id==='amt')autoAmt=false;if(e.target.classList&&e.target.classList.contains('pr')){e.target.value=cleanMoney(e.target.value);calcTotal()}});
 fv0.addEventListener('change',e=>{const t=e.target,o=t.closest&&t.closest('.opt');if(o&&t.type==='checkbox'){o.classList.toggle('on',t.checked);if(!t.checked)o.querySelector('.pr').value='';calcTotal()}});
 const fv=$('formView');fv.addEventListener('input',saveState);fv.addEventListener('change',saveState);
 window.addEventListener('popstate',e=>{const v=e.state&&e.state.v;show(v==='prev'||v==='form'?'form':'home')});
 history.replaceState({v:'home'},'');
-$('homeLogo').src=document.querySelector('.hd img').src;show('home');
+$('homeLogo').src=document.querySelector('.hd img').src;
+{let sv=null;try{sv=JSON.parse(localStorage.getItem('alfarasha_view'))}catch(e){}
+ if(sv&&(sv.m==='r'||sv.m==='b')&&(sv.v==='form'||sv.v==='prev')){
+  MODE=sv.m;applyMode();init();loadState();show('form');history.pushState({v:'form'},'');if(sv.v==='prev')showPreview()}
+ else show('home')}
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body>
