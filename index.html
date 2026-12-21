@@ -86,8 +86,16 @@
 .lbody div.lclose{margin-top:26px;text-align:center;font-weight:700;font-size:20.5px}
 .lpgwrap{margin-top:16px}
 #ltitle{font-weight:900;font-size:18px}
-.tbx{border:1.5px solid var(--g);border-bottom:0;border-radius:8px 8px 0 0;background:var(--gl);padding:6px;display:flex;flex-wrap:nowrap;overflow-x:auto;gap:10px;direction:rtl;position:sticky;top:0;z-index:20;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tbx{border:1.5px solid var(--g);border-bottom:0;border-radius:8px 8px 0 0;background:var(--gl);padding:6px;display:flex;flex-wrap:nowrap;overflow-x:auto;gap:10px;direction:rtl;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .tbx::-webkit-scrollbar{display:none}
+.tbw{position:sticky;top:0;z-index:20}
+.tbp{background:var(--gl);border:1.5px solid var(--g);border-top:1px solid rgba(201,162,74,.5);padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;direction:rtl}
+.tbp[hidden]{display:none}
+.tbp button{height:36px;min-width:36px;padding:0 10px;border:1.5px solid var(--g);border-radius:8px;background:var(--ctl);color:var(--ink);font:700 14px 'Cairo',Tahoma,sans-serif}
+.tbp .sw{width:36px;padding:0;border-radius:50%;box-shadow:inset 0 0 0 2px #fff}
+.tbp b{min-width:22px;text-align:center}
+.tbp .lbl{font-size:12.5px;color:var(--mut);font-weight:600}
+.tbp .sepx{flex:1 0 100%;height:0}
 .tbx .tg{display:flex;gap:4px;align-items:center;flex:none;padding-inline-end:10px;border-inline-end:1px solid rgba(201,162,74,.55)}
 .tbx button,.tbx select{height:34px;min-width:34px;padding:0 9px;border:1.5px solid var(--g);border-radius:7px;background:var(--ctl);color:var(--ink);font:700 14px 'Cairo',Tahoma,sans-serif}
 .tbx button.on{background:var(--g);color:#fff}
@@ -240,16 +248,15 @@ button.p{background:var(--g);color:#fff}
    <div class="f"><label><bdi>العنوان</bdi> <span>Subject</span></label><input id="ltitle" autocomplete="off"></div>
   </div>
   <div class="f"><label><bdi>نص الكتاب أو الرسالة</bdi> <span>Body</span></label>
-  <div class="tbx" id="tbx">
-   <div class="tg"><select id="tbFont" title="نوع الخط" onchange="setFont(this.value)"><option value="">الخط</option><option value="Amiri">نسخ (Amiri)</option><option value="Cairo">عصري (Cairo)</option><option value="Arial">Arial</option><option value="Times New Roman">Times New Roman</option><option value="Tahoma">Tahoma</option><option value="Courier New">Courier New</option></select><select id="tbSize" title="حجم الخط" onchange="setSize(this.value)"><option value="">الحجم</option><option value="12">12</option><option value="14">14</option><option value="16">16</option><option value="18">18</option><option value="20">20</option><option value="22">22</option><option value="24">24</option><option value="28">28</option><option value="32">32</option><option value="40">40</option></select></div>
+  <div class="tbw" id="tbw"><div class="tbx" id="tbx">
+   <div class="tg"><button data-pn="font" title="نوع الخط" onclick="openPanel('font')">الخط ▾</button><button data-pn="size" title="حجم الخط" onclick="openPanel('size')">الحجم ▾</button></div>
    <div class="tg"><button data-tb="bold" title="عريض" onclick="cmd('bold')"><b>B</b></button><button data-tb="italic" title="مائل" onclick="cmd('italic')"><i>I</i></button><button data-tb="underline" title="تسطير" onclick="cmd('underline')"><u>U</u></button><button data-tb="strikeThrough" title="يتوسطه خط" onclick="cmd('strikeThrough')"><s>S</s></button></div>
-   <div class="tg"><span class="lbl">لون النص</span><input type="color" id="tbFc" value="#000000" title="لون النص" oninput="setColor('foreColor',this.value)"><span class="lbl">تمييز</span><input type="color" id="tbBc" value="#ffff00" title="لون التمييز" oninput="setColor('hiliteColor',this.value)"></div>
+   <div class="tg"><button data-pn="color" title="لون النص" onclick="openPanel('color')">لون النص ▾</button><button data-pn="hl" title="لون التمييز" onclick="openPanel('hl')">تمييز ▾</button></div>
    <div class="tg"><button title="محاذاة لليمين" onclick="cmd('justifyRight')">يمين</button><button title="توسيط" onclick="cmd('justifyCenter')">وسط</button><button title="محاذاة لليسار" onclick="cmd('justifyLeft')">يسار</button><button title="ضبط" onclick="cmd('justifyFull')">ضبط</button></div>
    <div class="tg"><button title="اتجاه الكتابة من اليمين لليسار (عربي)" onclick="setDir('rtl')">RTL ◂</button><button title="اتجاه الكتابة من اليسار لليمين (إنكليزي)" onclick="setDir('ltr')">▸ LTR</button><button title="اتجاه تلقائي حسب اللغة" onclick="setDir('auto')">تلقائي</button></div>
    <div class="tg"><button title="قائمة نقطية" onclick="cmd('insertUnorderedList')">• قائمة</button><button title="قائمة مرقمة" onclick="cmd('insertOrderedList')">1. ترقيم</button><button title="تراجع" onclick="cmd('undo')">↶</button><button title="إعادة" onclick="cmd('redo')">↷</button><button title="مسح التنسيق" onclick="cmd('removeFormat')">مسح التنسيق</button></div>
-   <div class="tg"><span class="lbl">جدول</span><select id="tbR" title="عدد الصفوف"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select><span class="lbl">×</span><select id="tbC" title="عدد الأعمدة"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select><button title="إدراج جدول" onclick="insTable()">إدراج</button>
-    <button title="إضافة صف" onclick="tblAct('ar')">+صف</button><button title="حذف الصف" onclick="tblAct('dr')">−صف</button><button title="إضافة عمود" onclick="tblAct('ac')">+عمود</button><button title="حذف العمود" onclick="tblAct('dc')">−عمود</button><button title="حذف الجدول" onclick="tblAct('dt')">حذف الجدول</button></div>
-  </div>
+   <div class="tg"><button data-pn="table" title="جدول" onclick="openPanel('table')">جدول ▾</button></div>
+  </div><div class="tbp" id="tbp" hidden></div></div>
   <div id="lbody" class="editor" contenteditable="true" spellcheck="false" dir="auto"></div></div>
   <div class="f"><label><bdi>العبارة الختامية</bdi> <span>Closing</span></label><input id="lclose" autocomplete="off">
    <div class="chips"><button type="button" onclick="setClose(this)">وتفضلوا بقبول فائق الاحترام</button><button type="button" onclick="setClose(this)">ولكم منا جزيل الشكر والاحترام</button><button type="button" onclick="setClose(this)">وتفضلوا بقبول فائق التقدير والاحترام</button><button type="button" onclick="setClose(this)">مع خالص التحية والتقدير</button></div></div>
@@ -393,7 +400,7 @@ button.p{background:var(--g);color:#fff}
  </div></div>
 </div>
 
-<div id="ver">v15</div>
+<div id="ver">v16</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -506,26 +513,46 @@ const TICK='<img alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2
 const EMPTYDOC='<div dir="auto"><br></div>';
 function setClose(b){$('lclose').value=b.textContent;saveState()}
 /* ---------- rich text editor (Word-like toolbar) ---------- */
-let savedRange=null,pendingSize=0;
+let savedRange=null,lockedRange=null,tbBusy=false,pendingSize=0,tbRows=3,tbCols=3,openPn='';
 const ED=()=>$('lbody');
-document.addEventListener('selectionchange',()=>{const sel=getSelection();if(sel.rangeCount&&ED().contains(sel.anchorNode)){savedRange=sel.getRangeAt(0).cloneRange();updateTb()}});
-function edFocus(){const e=ED();e.focus();if(savedRange){const sel=getSelection();sel.removeAllRanges();sel.addRange(savedRange)}}
+const inEd=n=>!!n&&ED().contains(n);
+document.addEventListener('selectionchange',()=>{if(tbBusy)return;const sel=getSelection();if(sel.rangeCount&&inEd(sel.anchorNode)){savedRange=sel.getRangeAt(0).cloneRange();updateTb()}});
+/* the selection is captured the moment a toolbar button is touched, before anything can disturb it */
+function lockSel(){const sel=getSelection();lockedRange=(sel.rangeCount&&inEd(sel.anchorNode))?sel.getRangeAt(0).cloneRange():null;tbBusy=true;setTimeout(()=>{tbBusy=false},700)}
+function curRange(){return lockedRange||savedRange}
+function edFocus(){const e=ED();e.focus();const r=curRange();if(r){const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}}
 function fixDirs(){const e=ED();if(!e.firstChild||(e.childNodes.length===1&&e.firstChild.nodeName==='BR'))e.innerHTML=EMPTYDOC;
  e.querySelectorAll('div,p,li,td,th,h1,h2,h3,blockquote,table').forEach(x=>{if(!x.hasAttribute('dir'))x.setAttribute('dir','auto')});
  if(pendingSize)e.querySelectorAll('[style*="xxx-large"]').forEach(x=>{x.style.fontSize=pendingSize+'px'})}
-function afterEdit(){fixDirs();saveState();updateTb()}
+function afterEdit(){fixDirs();const sel=getSelection();if(sel.rangeCount&&inEd(sel.anchorNode))savedRange=sel.getRangeAt(0).cloneRange();lockedRange=null;saveState();updateTb()}
 function cmd(c,v){edFocus();document.execCommand('styleWithCSS',false,true);document.execCommand(c,false,v==null?null:v);afterEdit()}
-function setFont(f){if(f)cmd('fontName',f)}
-function setSize(px){if(!px)return;pendingSize=+px;cmd('fontSize','7')}
-function setColor(c,v){cmd(c,v)}
+function setFont(f){cmd('fontName',f);closePanel()}
+function setSize(px){pendingSize=+px;cmd('fontSize','7');closePanel()}
+function setColor(c,v){cmd(c,v);closePanel()}
 function updateTb(){['bold','italic','underline','strikeThrough'].forEach(c=>{const b=document.querySelector('[data-tb="'+c+'"]');if(b)b.classList.toggle('on',document.queryCommandState(c))})}
+/* direction also aligns the paragraph, so the change is clearly visible (like Word) */
 function setDir(d){edFocus();const sel=getSelection();if(!sel.rangeCount)return;const e=ED();
  let blocks=[...e.querySelectorAll('div,p,li,td,th,h1,h2,h3,blockquote')].filter(b=>sel.containsNode(b,true)&&!b.querySelector('div,p,li,td,th'));
  if(!blocks.length){let n=sel.anchorNode;n=n&&(n.nodeType===1?n:n.parentElement);const b=n&&n.closest&&n.closest('div,p,li,td,th,h1,h2,h3,blockquote');if(b&&e.contains(b)&&b!==e)blocks=[b]}
- blocks.forEach(b=>{b.setAttribute('dir',d);b.style.textAlign=''});afterEdit()}
-function selCell(){const r=savedRange||(getSelection().rangeCount&&getSelection().getRangeAt(0));if(!r)return null;let n=r.startContainer;n=n.nodeType===1?n:n.parentElement;const c=n&&n.closest&&n.closest('td,th');return c&&ED().contains(c)?c:null}
-function insTable(){const r=+$('tbR').value,c=+$('tbC').value;let h='<table dir="auto"><tbody>';
- for(let i=0;i<r;i++){h+='<tr>';for(let j=0;j<c;j++)h+='<td dir="auto"><br></td>';h+='</tr>'}h+='</tbody></table><div dir="auto"><br></div>';
+ blocks.forEach(b=>{b.setAttribute('dir',d);b.style.textAlign=d==='rtl'?'right':d==='ltr'?'left':''});afterEdit()}
+/* ---------- panels: fonts / sizes / colours / tables (plain buttons, no native pickers) ---------- */
+const FONTS=[['Amiri','نسخ (Amiri)'],['Cairo','عصري (Cairo)'],['Arial','Arial'],['Times New Roman','Times New Roman'],['Tahoma','Tahoma'],['Courier New','Courier New']];
+const SIZES=[12,14,16,18,20,22,24,28,32,40];
+const COLORS=['#000000','#444444','#888888','#c00000','#ff0000','#ff8c00','#c9a24a','#2e7d32','#00897b','#1565c0','#0d2a6b','#6a1b9a','#8d6e63','#ffffff'];
+const HLS=['#ffff00','#b9f6ca','#80deea','#f8bbd0','#ffe0b2','#d7ccc8','#e0e0e0'];
+function panelHTML(n){
+ if(n==='font')return FONTS.map(([v,t])=>`<button style="font-family:'${v}'" onclick="setFont('${v}')">${t}</button>`).join('');
+ if(n==='size')return SIZES.map(z=>`<button onclick="setSize(${z})">${z}</button>`).join('');
+ if(n==='color')return COLORS.map(c=>`<button class="sw" title="${c}" style="background:${c}" onclick="setColor('foreColor','${c}')"></button>`).join('')+'<button onclick="setColor(\'foreColor\',\'#111111\')">تلقائي</button>';
+ if(n==='hl')return HLS.map(c=>`<button class="sw" title="${c}" style="background:${c}" onclick="setColor('hiliteColor','${c}')"></button>`).join('')+'<button onclick="setColor(\'hiliteColor\',\'transparent\')">بدون تمييز</button>';
+ if(n==='table')return `<span class="lbl">صفوف</span><button onclick="stepT('r',-1)">−</button><b>${tbRows}</b><button onclick="stepT('r',1)">+</button><span class="lbl">أعمدة</span><button onclick="stepT('c',-1)">−</button><b>${tbCols}</b><button onclick="stepT('c',1)">+</button><button onclick="insTable()">إدراج الجدول</button><span class="sepx"></span><span class="lbl">داخل الجدول:</span><button onclick="tblAct('ar')">+صف</button><button onclick="tblAct('dr')">−صف</button><button onclick="tblAct('ac')">+عمود</button><button onclick="tblAct('dc')">−عمود</button><button onclick="tblAct('dt')">حذف الجدول</button>`;
+ return ''}
+function openPanel(n){const p=$('tbp');if(openPn===n){closePanel();return}openPn=n;p.innerHTML=panelHTML(n);p.hidden=false;document.querySelectorAll('[data-pn]').forEach(b=>b.classList.toggle('on',b.dataset.pn===n))}
+function closePanel(){openPn='';$('tbp').hidden=true;document.querySelectorAll('[data-pn]').forEach(b=>b.classList.remove('on'))}
+function stepT(k,d){if(k==='r')tbRows=Math.max(1,Math.min(12,tbRows+d));else tbCols=Math.max(1,Math.min(6,tbCols+d));$('tbp').innerHTML=panelHTML('table')}
+function selCell(){const r=curRange()||(getSelection().rangeCount&&getSelection().getRangeAt(0));if(!r)return null;let n=r.startContainer;n=n.nodeType===1?n:n.parentElement;const c=n&&n.closest&&n.closest('td,th');return c&&ED().contains(c)?c:null}
+function insTable(){let h='<table dir="auto"><tbody>';
+ for(let i=0;i<tbRows;i++){h+='<tr>';for(let j=0;j<tbCols;j++)h+='<td dir="auto"><br></td>';h+='</tr>'}h+='</tbody></table><div dir="auto"><br></div>';
  edFocus();document.execCommand('insertHTML',false,h);afterEdit()}
 function tblAct(a){const td=selCell();if(!td)return;const tr=td.parentElement,table=td.closest('table'),ci=[...tr.children].indexOf(td);
  if(a==='ar'){const n=tr.cloneNode(true);n.querySelectorAll('td,th').forEach(x=>x.innerHTML='<br>');tr.after(n)}
@@ -534,9 +561,10 @@ function tblAct(a){const td=selCell();if(!td)return;const tr=td.parentElement,ta
  else if(a==='dc'){if(tr.cells.length>1)[...table.rows].forEach(r=>{if(r.cells[ci])r.cells[ci].remove()});else table.remove()}
  else if(a==='dt')table.remove();
  afterEdit()}
-(function(){const tbx=$('tbx');tbx.addEventListener('mousedown',e=>{if(!e.target.closest('select,input'))e.preventDefault()});
+(function(){const tbw=$('tbw');tbw.addEventListener('mousedown',e=>e.preventDefault());tbw.addEventListener('pointerdown',lockSel,true);
  try{document.execCommand('defaultParagraphSeparator',false,'div')}catch(e){}
  const ed=ED();ed.innerHTML=EMPTYDOC;
+ ed.addEventListener('pointerdown',()=>{lockedRange=null;tbBusy=false});
  ed.addEventListener('paste',e=>{e.preventDefault();const t=(e.clipboardData||window.clipboardData).getData('text/plain');document.execCommand('insertText',false,t)});
  ed.addEventListener('input',fixDirs)})();
 /* ---------- letter title ---------- */
