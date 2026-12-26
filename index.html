@@ -111,7 +111,7 @@ table.pt{width:100%;border-collapse:collapse;margin:0 0 18px;font-family:'Cairo'
 .lbody table.pt th,.lbody table.pt td{border:1.3px solid #b8913a;padding:6px 8px;font-size:15.5px;line-height:1.45;vertical-align:middle}
 table.pt .h1 th{background:#fbe9c3;padding:6px 10px}
 .hr{display:grid;grid-template-columns:104px 1fr 104px;align-items:center;direction:rtl}
-.hr .num{justify-self:start;width:28px;height:28px;border-radius:50%;background:#c9a24a;color:#fff;font-weight:900;font-size:15px;line-height:1;display:grid;place-items:center;box-shadow:inset 0 0 0 2px #fff,0 0 0 1.5px #a8832a}
+.hr img.num{justify-self:start;width:30px;height:30px;display:block}
 .hr .nm{text-align:center;font-size:18.5px;font-weight:900}
 .hr .st{justify-self:end;direction:ltr;line-height:0}
 table.pt .vr th{background:#fffaf0;font-size:13.5px;font-weight:700;text-align:center;color:#5a4a1a;padding:4px 8px}
@@ -134,6 +134,9 @@ img.stars{display:block}
 .smenu{position:absolute;top:44px;left:0;z-index:40;background:var(--card);border:1.5px solid var(--g);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.28);padding:4px;min-width:150px}
 .smenu button{display:flex;width:100%;height:36px;align-items:center;justify-content:flex-start;padding:0 10px;border:0;border-radius:7px;background:transparent;color:var(--ink);font:700 13px 'Cairo',Tahoma,sans-serif}
 .smenu button.on{background:var(--gl)}
+.m-p .ft{position:absolute;left:0;bottom:44px;width:430px;grid-template-columns:1fr;opacity:.13;pointer-events:none;z-index:0}
+.m-p .ft .stamp{display:none}
+.m-p .letter{position:relative;z-index:1;padding-bottom:10px}
 .hc .dx.ask{background:#c0392b;color:#fff}
 .hc .dx{height:40px;padding:0 10px;border:1.5px solid #c0392b;color:#c0392b;background:transparent;border-radius:8px;font:700 13px 'Cairo',Tahoma,sans-serif}
 .dg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
@@ -454,7 +457,7 @@ button.p{background:var(--g);color:#fff}
  </div></div>
 </div>
 
-<div id="ver">v18</div>
+<div id="ver">v19</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -637,9 +640,9 @@ function splitList(body,b){const isT=b.tagName==='TABLE',items=isT?[...b.rows]:[
  if(!moved.length)return null;
  const nrep=isT?(+b.dataset.repeat||0):0;
  if(nrep&&items.length<nrep+2&&body.children.length>1){moved.forEach(m=>par.appendChild(m));return null}
- if(nrep&&moved.every(r=>/\b(ntr|xbr)\b/.test(r.className))){
-  if(items.length>nrep+2){const it=items.pop();moved.unshift(it);it.remove()}
-  else if(body.children.length>1){moved.forEach(m=>par.appendChild(m));return null}}
+ if(nrep){const isD=r=>!r.className,cnt=a=>a.filter(isD).length;
+  while(cnt(moved)<2&&cnt(items)>2){const it=items.pop();moved.unshift(it);it.remove()}
+  if(cnt(moved)<2&&body.children.length>1){moved.forEach(m=>par.appendChild(m));return null}}
  if(!fits()){moved.forEach(m=>par.appendChild(m));return null}
  const rest=b.cloneNode(false);
  if(isT){const tb=document.createElement('tbody');
@@ -687,6 +690,9 @@ function paginateLetter(){
 const NEWH=()=>({name:'',from:'',to:'',stars:0,cols:['غرفة فقط','مفردة مع فطور','مزدوجة مع فطور'],rows:[{t:'',p:['','','']}],bed:{on:false,price:''},notes:''});
 let hotels=[NEWH()],openStar=-1,delAsk=-1;
 const esc=x=>String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function numImg(n){const t=String(n),fs=t.length>2?11:t.length>1?14:16;
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13.2" fill="#c9a24a" stroke="#a8832a" stroke-width="1.6"/><circle cx="15" cy="15" r="11" fill="none" stroke="#fff" stroke-width="1.6"/><text x="15" y="${15+fs*0.36}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="${fs}" fill="#fff">${t}</text></svg>`;
+ return `<img class="num" alt="${t}" src="data:image/svg+xml,${encodeURIComponent(svg)}">`}
 function starsImg(n,h){if(!n)return '';let p='';for(let i=0;i<n;i++)p+=`<path transform="translate(${i*19} 0)" d="M9 1.5l2.3 5 5.4.6-4 3.7 1.1 5.4L9 13.4 4.2 16.2l1.1-5.4-4-3.7 5.4-.6z" fill="#e0b84a" stroke="#a8832a" stroke-width="1" stroke-linejoin="round"/>`;
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${n*19}" height="18" viewBox="0 0 ${n*19} 18">${p}</svg>`;
  return `<img class="stars" alt="" style="height:${h}px;width:${n*19*h/18}px" src="data:image/svg+xml,${encodeURIComponent(svg)}">`}
@@ -721,9 +727,9 @@ function pricesHTML(){const money=p=>String(p).trim()?'$'+esc(String(p).trim()):
  const rows=h.rows.filter(r=>r.t.trim()||r.p.some(p=>String(p).trim()));
  const per=(h.from||h.to)?`<tr class="vr"><th colspan="4">صلاحية الأسعار: ${h.from?'من '+dmy(h.from):''}${h.from&&h.to?' ':''}${h.to?'إلى '+dmy(h.to):''}</th></tr>`:'';
  const bed=h.bed.on?`<tr class="xbr"><td class="rn">السرير الإضافي للشخص الواحد</td><td class="pn xw" colspan="3">${money(h.bed.price)}</td></tr>`:'';
- return `<table class="pt" dir="rtl" data-repeat="${per?3:2}"><tbody><tr class="h1"><th colspan="4"><div class="hr"><span class="num">${i+1}</span><span class="nm">${esc(h.name||'—')}</span><span class="st">${starsImg(h.stars,18)}</span></div></th></tr>${per}<tr class="h2"><th>نوع الغرفة</th>${h.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>`
+ return `<table class="pt" dir="rtl" data-repeat="${per?3:2}"><tbody><tr class="h1"><th colspan="4"><div class="hr">${numImg(i+1)}<span class="nm">${esc(h.name||'—')}</span><span class="st">${starsImg(h.stars,18)}</span></div></th></tr>${per}<tr class="h2"><th>نوع الغرفة</th>${h.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>`
  +rows.map(r=>`<tr><td class="rn">${esc(r.t)}</td>${r.p.map(p=>`<td class="pn">${money(p)}</td>`).join('')}</tr>`).join('')
- +bed+`<tr class="ntr"><td colspan="4"><b>ملاحظات:</b> ${esc(h.notes)}</td></tr></tbody></table>`}).join('')}
+ +bed+(String(h.notes||'').trim()?`<tr class="ntr"><td colspan="4"><b>ملاحظات:</b> ${esc(h.notes)}</td></tr>`:'')+`</tbody></table>`}).join('')}
 function mix(id,txt){const el=$(id),w=document.createElement('span'),re=/(\+?\d[\d\s\-().]{4,}\d)/;el.textContent='';
  txt.split(re).forEach(p=>{if(!p)return;if(re.test(p)){const b=document.createElement('bdi');b.dir='ltr';b.textContent=p;w.appendChild(b)}else w.appendChild(document.createTextNode(p))});el.appendChild(w)}
 /* WhatsApp: opens the client's chat (number taken from the client field) with a ready message; the saved PDF is attached by hand */
